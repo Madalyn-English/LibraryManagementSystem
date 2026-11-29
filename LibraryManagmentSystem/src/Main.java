@@ -1,6 +1,7 @@
 import factorypattern.*;
 import libraryitems.LibraryItem;
 import library.LibraryArchive;
+import observerpattern.MemberObserver;
 
 public class Main {
 
@@ -8,6 +9,13 @@ public class Main {
 
         // Creates the library archive.
         LibraryArchive archive = new LibraryArchive();
+        // Creates library members.
+        MemberObserver member1 = new MemberObserver("Alice");
+        MemberObserver member2 = new MemberObserver("Bob");
+
+        // Registers members to receive notifications.
+        archive.getNotificationSystem().addObserver(member1);
+        archive.getNotificationSystem().addObserver(member2);
 
         // Declares a creator for different library item types.
         LibraryItemCreator creator;
@@ -30,6 +38,11 @@ public class Main {
         // Adds the created items to the archive.
         archive.addItem(book);
         archive.addItem(audiobook);
+
+        // Removes a member from the notification system.
+        archive.getNotificationSystem().removeObserver(member2);
+
+        // Adds another item after removing an observer.
         archive.addItem(dvd);
 
         // Displays all items in the archive.
