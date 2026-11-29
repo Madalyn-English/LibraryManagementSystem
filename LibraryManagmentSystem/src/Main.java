@@ -2,6 +2,7 @@ import factorypattern.*;
 import libraryitems.LibraryItem;
 import library.LibraryArchive;
 import observerpattern.MemberObserver;
+import observerpattern.LibrarianObserver;
 
 public class Main {
 
@@ -9,6 +10,11 @@ public class Main {
 
         // Creates the library archive.
         LibraryArchive archive = new LibraryArchive();
+
+        // Registers the librarian to record library activity.
+        LibrarianObserver librarian = new LibrarianObserver();
+        archive.getNotificationSystem().addObserver(librarian);
+
         // Creates library members.
         MemberObserver member1 = new MemberObserver("Madalyn");
         MemberObserver member2 = new MemberObserver("Jacoby");
@@ -51,8 +57,12 @@ public class Main {
         // Adds another item after removing an observer.
         archive.addItem(dvd);
 
+        // Displays the librarian's recorded activity.
+        System.out.println();
+        librarian.displayActivityLog();
+
         // Displays all items in the archive.
-        System.out.println("===== Library Archive =====");
+        System.out.println("\n===== Library Archive =====");
         archive.displayItems();
 
         // Searches for an item using its ID.
