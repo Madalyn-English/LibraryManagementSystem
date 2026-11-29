@@ -35,9 +35,15 @@ public class Main {
         LibraryItem dvd = creator.createItem(
                 "Man on Fire", "DW2004");
 
+        // Creates a magazine.
+        creator = new MagazineCreator();
+        LibraryItem magazine = creator.createItem(
+                "National Geographic", "MG001");
+
         // Adds the created items to the archive.
         archive.addItem(book);
         archive.addItem(audiobook);
+        archive.addItem(magazine);
 
         // Removes a member from the notification system.
         archive.getNotificationSystem().removeObserver(member2);
