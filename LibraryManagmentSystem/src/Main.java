@@ -10,8 +10,8 @@ public class Main {
         // Creates the library archive.
         LibraryArchive archive = new LibraryArchive();
         // Creates library members.
-        MemberObserver member1 = new MemberObserver("Alice");
-        MemberObserver member2 = new MemberObserver("Bob");
+        MemberObserver member1 = new MemberObserver("Madalyn");
+        MemberObserver member2 = new MemberObserver("Jacoby");
 
         // Registers members to receive notifications.
         archive.getNotificationSystem().addObserver(member1);

@@ -28,7 +28,7 @@ The Factory Method pattern creates different types of library items, including b
 
 ## Testing
 
-The Observer pattern was tested through the Main class using two library members, Alice and Bob.
+The Observer pattern was tested through the Main class using two library members Madalyn and Jacoby.
 
 The following functionality was successfully demonstrated:
 
