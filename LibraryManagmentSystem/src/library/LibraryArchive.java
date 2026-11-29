@@ -3,6 +3,7 @@ package library;
 import libraryitems.LibraryItem;
 import java.util.ArrayList;
 import java.util.List;
+import observerpattern.LibraryNotificationSystem;
 
 // Manages the items stored in the library catalog.
 public class LibraryArchive {
@@ -10,9 +11,20 @@ public class LibraryArchive {
     // Stores all library materials.
     private final List<LibraryItem> items = new ArrayList<>();
 
-    // Adds an item to the library catalog.
+    // Manages notifications for library members.
+    private final LibraryNotificationSystem notificationSystem = new LibraryNotificationSystem();
+
+    // Provides access to the notification system.
+    public LibraryNotificationSystem getNotificationSystem() {
+        return notificationSystem;
+    }
+
+    // Adds an item to the library catalog and notifies members.
     public void addItem(LibraryItem item) {
         items.add(item);
+        notificationSystem.notifyObservers(
+                "New library item added: " + item.getTitle()
+        );
     }
 
     // Displays the type, title, and ID of each item.
