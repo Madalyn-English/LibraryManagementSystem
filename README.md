@@ -186,7 +186,7 @@ The following functionality was successfully demonstrated:
 
 GitHub was used to manage individual contributions, feature branches, commits, and pull requests.
 
-Team members are responsible for implementing their assigned design patterns and extending functionality developed by another team member.
+Team members were responsible for implementing their assigned design patterns and extending functionality developed by another team member.
 
 This approach demonstrates how object-oriented design supports independent development while allowing multiple components to work together within a single application.
 
